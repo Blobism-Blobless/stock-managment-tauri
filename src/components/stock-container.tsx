@@ -3,7 +3,7 @@ export function Stockblock ({Name, Quantity, Price, Image}: {Name: string; Quant
 
     return (
         <div className="w-47 h-72 bg-white m-2 p-2 border border-gray-300 rounded-[0.4rem] shrink-0">
-             <img src={Image} alt={Name} className="w-41 h-41 object-cover"/>
+             <img src={Image} alt={Name} className="w-41 h-41 object-contain"/>
              <h2 className="font-semibold">{Name}</h2>
 
              <div className="h-0.5 w-full bg-gray-300"/>
