@@ -15,8 +15,8 @@ function App() {
 
   const [Search, SetSearch] = useState("")
 
-  const SearchStock = Items.filter((Item) =>
-    Item.name.toLowerCase().includes(Search.toLowerCase()) 
+  const SearchStock = Items.filter((Item) => 
+    Item.name.toLowerCase().includes(Search.toLowerCase()) //Sets the text to lowercase for both the results and search itself
   );
 
 
@@ -27,7 +27,7 @@ function App() {
       <div className="flex justify-center gap-2 mt-2">
           <button className="bg-blue-200 w-18 rounded-[0.4rem] border border-gray-300 hover:bg-blue-400">Filters</button>
           <input value={Search} onChange={(event) => SetSearch(event.target.value)} type="text" placeholder="Search our stock" className="h-10 w-100 px-2.5 bg-white border border-gray-300 rounded-[0.4rem] shrink-0 "/>
-          <button className="bg-gray-200 w-18 rounded-[0.4rem] border border-gray-300 hover:bg-gray-400">Search</button>
+          
       </div>
 
       <div className=" flex flex-wrap ">
