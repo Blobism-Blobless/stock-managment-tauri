@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from sqlmodel import SQLModel, create_engine, Field, Session, select
 from typing import Optional
 
@@ -30,7 +30,44 @@ def list_items():
     with Session(engine) as session:
         return session.exec(select(Item)).all()
 
-@app.post("/items")
+@app.get("/item/{item_id}")
+def get_item(item_id: int):
+    with Session(engine) as session:
+        item = session.get(Item, item_id)
+        if not item:
+            raise HTTPException(status_code=404, detail="Item not found")
+        else:
+            return item
+
+@app.delete("/item/{item_id}")
+def delete_item(item_id: int):
+    with Session(engine) as session:
+        item = session.get(Item, item_id)
+        if not item:
+            raise HTTPException(status_code=404, detail="Item not found")
+        else:
+            session.delete(item)
+            session.commit()
+            return {"message": "Item deleted"}
+
+@app.put("/item/{item_id}")
+def update_item(item_id: int, item: Item):
+    with Session(engine) as session:
+        old_item = session.get(Item, item_id)
+        if not old_item:
+                raise HTTPException(status_code=404, detail="Item not found")
+        else:
+            old_item.name = item.name
+            old_item.price = item.price
+            old_item.quantity = item.quantity
+            old_item.description = item.description
+            old_item.image_url = item.image_url
+
+            session.commit()
+            session.refresh(old_item)
+            return old_item
+
+@app.post("/item")
 def create_item(item: Item):
     with Session(engine) as session:
         session.add(item)
