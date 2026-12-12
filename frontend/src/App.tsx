@@ -3,19 +3,31 @@ import "./App.css";
 import { Nav } from "./components/nav";
 import { Stockblock } from "./components/stock-container";
 import { useState } from "react";
+import { useEffect } from "react";
 
-const Items = [
-        {id: 1, name: "ELEGOO Carbon PTEG", quantity: 320, price: 11.04, image: "/Stock/carbon.webp" },
-        {id: 2, name: "ESUN Matt Mint Green PETG", quantity: 21, price: 12.60, image: "/Stock/esun-petg-matte-mint-green-850042-en.webp" }
-    ]
-
-
+type Item = {
+  id: number;
+  name: string;
+  price: number;
+  quantity: number;
+  description: string;
+  image_url: string;
+};
 
 function App() {
 
+  const [Items, SetItems] = useState <Item[]>([]);
+
   const [Search, SetSearch] = useState("")
 
-  const SearchStock = Items.filter((Item) => 
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/items")
+    .then((Response) => Response.json())
+    .then((data) => SetItems(data));
+
+  }, []);
+
+    const SearchStock = Items.filter((Item) => 
     Item.name.toLowerCase().includes(Search.toLowerCase()) //Sets the text to lowercase for both the results and search itself
   );
 
@@ -32,7 +44,7 @@ function App() {
 
       <div className=" flex flex-wrap ">
       {SearchStock.map((Item) => (
-        <Stockblock key={Item.id} Name={Item.name} Quantity={Item.quantity} Price={Item.price} Image={Item.image} />
+        <Stockblock key={Item.id} Name={Item.name} Quantity={Item.quantity} Price={Item.price} Image={Item.image_url} />
       ))}
       </div>
 

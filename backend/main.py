@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from sqlmodel import SQLModel, create_engine, Field, Session, select
 from typing import Optional
+from fastapi.middleware.cors import CORSMiddleware
 
 class Item(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
@@ -18,6 +19,12 @@ SQLModel.metadata.create_all(engine)
 
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 
