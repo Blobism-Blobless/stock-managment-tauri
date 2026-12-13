@@ -1,4 +1,6 @@
 import { useState } from "react";
+import type {Item} from "../types"
+
 
 export function AddItemForm({ Refresh, Close }: {Refresh: () => void; Close: () => void}) {
 

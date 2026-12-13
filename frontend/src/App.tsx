@@ -7,15 +7,9 @@ import { Stockblock } from "./components/stock-container";
 import { useState } from "react";
 import { useEffect } from "react";
 import { AddItemForm } from "./components/new-item-form";
+import { EditItemForm } from "./components/edit-item-form";
 
-type Item = {
-  id: number;
-  name: string;
-  price: number;
-  quantity: number;
-  description: string;
-  image_url: string;
-};
+import type {Item} from "./types"
 
 function App() {
 
@@ -61,7 +55,7 @@ function App() {
 
       <div className=" flex flex-wrap justify-center">
       {SearchStock.map((Item) => (
-        <Stockblock key={Item.id} Id={Item.id} Name={Item.name} Quantity={Item.quantity} Price={Item.price} Image_url={"http://127.0.0.1:8000" + Item.image_url} Refresh={LoadItems} />
+        <Stockblock key={Item.id} Item={Item} Id={Item.id} Name={Item.name} Quantity={Item.quantity} Price={Item.price} Image_url={"http://127.0.0.1:8000" + Item.image_url} Refresh={LoadItems} />
       ))}
       </div>
 
