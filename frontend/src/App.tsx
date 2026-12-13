@@ -21,6 +21,7 @@ function App() {
 
   const [Items, SetItems] = useState <Item[]>([]);
   const [LastRefresh, SetLastRefresh] = useState("");
+  const [ShowAddForm, SetShowAddForm] = useState(false);
 
   const LoadItems = () => {
     fetch("http://127.0.0.1:8000/items")
@@ -46,13 +47,13 @@ function App() {
     <main >
       <Nav />
 
-      <AddItemForm Refresh={LoadItems}/>
+      {ShowAddForm && <AddItemForm Refresh={LoadItems} Close={() => SetShowAddForm(false)} />}
 
       <div className="flex justify-center gap-2 mt-2">
-          <button className="bg-blue-200 w-18 rounded-[0.4rem] border border-gray-300 hover:bg-blue-400">Filters</button>
-          <input value={Search} onChange={(event) => SetSearch(event.target.value)} type="text" placeholder="Search our stock" className="h-10 w-100 px-2.5 bg-white border border-gray-300 rounded-[0.4rem] shrink-0 "/>
-          <button className="bg-green-200 w-10 flex justify-around items-center rounded-[0.4rem] border border-gray-300 hover:bg-green-400 text-[1.4rem]"><IoAddOutline /></button>
           <button onClick={LoadItems}><LuRefreshCcw /></button>
+          <input value={Search} onChange={(event) => SetSearch(event.target.value)} type="text" placeholder="Search our stock" className="h-10 w-100 px-2.5 bg-white border border-gray-300 rounded-[0.4rem] shrink-0 "/>
+          <button className="bg-green-200 w-10 flex justify-around items-center rounded-[0.4rem] border border-gray-300 hover:bg-green-400 text-[1.4rem]" onClick={() => SetShowAddForm(true)}><IoAddOutline /></button>
+          
       </div>
       <div className="flex justify-center">
         <div className="text-gray-500 text-[0.8rem]">Last refreshed: {LastRefresh}</div>
