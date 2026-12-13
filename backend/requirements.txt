@@ -91,3 +91,6 @@ xdg==5
 xkit==0.0.0
 yt-dlp==2026.3.17
 zipp==3.23.0
+
+fastapi
+sqlmodel

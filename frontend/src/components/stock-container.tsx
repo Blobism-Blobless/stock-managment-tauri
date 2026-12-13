@@ -4,11 +4,11 @@ export function Stockblock ({Name, Id, Quantity, Price, Image_url, Refresh}: {Na
 
     return (
         <div className="w-47 h-67 bg-white m-2 p-2 border border-gray-300 rounded-[0.3rem] shrink-0">
-             <img onError={(event) => (event.currentTarget.src = "/Stock/carbon.webp")} src={Image_url} alt={Name} className="w-41 h-41 object-contain"/>
+             <img onError={(event) => (event.currentTarget.src = "/Stock/placeholder.jpg")} src={Image_url} alt={Name} className="w-41 h-41 object-contain"/>
              
              <div className="flex justify-between">
-             <h2 className="font-semibold">{Name}</h2>
-             <h2 className="">ID: {Id}</h2>
+             <h2 className="font-semibold truncate">{Name}</h2>
+             <h2 className="w-15 h-5 justify-end flex">ID: {Id}</h2>
              </div>
              
              <div className="h-0.5 w-full bg-gray-300"/>

@@ -1,7 +1,9 @@
-from fastapi import FastAPI, HTTPException
-from sqlmodel import SQLModel, create_engine, Field, Session, select
+from fastapi import FastAPI, HTTPException, UploadFile, File
+import shutil, uuid, os
+from  sqlmodel import SQLModel, create_engine, Field, Session, select
 from typing import Optional
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 class Item(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
@@ -26,11 +28,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/")
+app.mount("/Images", StaticFiles(directory="stockImages"), name="images")
 
-def home():
-    return {"Hello": "World"}
+@app.post("/upload")
+def upload_image(file: UploadFile = File(...)):
+    if not file.content_type.startswith("image/"):
+        raise HTTPException(status_code=400, detail="Not allowed, file must be an image")
 
+    extension = os.path.splitext(file.filename)[1]
+    filename = uuid.uuid4().hex + extension
+
+    with open("stockImages/" + filename, "wb") as savedImage:
+        shutil.copyfileobj(file.file, savedImage)
+
+    return {"image_url": "/Images/" + filename}
 
 @app.get("/items")
 def list_items():
