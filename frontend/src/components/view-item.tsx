@@ -1,7 +1,8 @@
 
+import { API_IP } from "../config";
 import type {Item} from "../types"
 
-
+//Pop up menu which shows the details of an item
 export function ViewItem({ Close, Item }: { Close: () => void; Item: Item}) {
 
     return (
@@ -26,7 +27,8 @@ export function ViewItem({ Close, Item }: { Close: () => void; Item: Item}) {
                     
                     <h2 className="h-30 w-full bg-white border border-gray-300 rounded-[0.4rem] px-1 py-1.5 my-1.5 resize-none overflow-y-auto break-words" >{Item.description} </h2>
                     <div className="flex justify-center">
-                        <img onError={(event) => (event.currentTarget.src = "/Stock/placeholder.jpg")} src={"http://127.0.0.1:8000" +Item.image_url} alt={Item.name} className="w-60 h-60 object-contain"/>
+                        {/* uses the placeholder image if theres an error with the image */}
+                        <img onError={(event) => (event.currentTarget.src = "/Stock/placeholder.jpg")} src={API_IP +Item.image_url} alt={Item.name} className="w-60 h-60 object-contain"/> 
                     </div>
                  </div>   
                     

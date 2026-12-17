@@ -1,0 +1,4 @@
+From install
+1.bun i
+2.bun run tauri dev (desktop)
+3.bun run tauri android dev (android)

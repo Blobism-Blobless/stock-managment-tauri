@@ -7,7 +7,7 @@ import { Stockblock } from "./components/stock-container";
 import { useState } from "react";
 import { useEffect } from "react";
 import { AddItemForm } from "./components/new-item-form";
-import { EditItemForm } from "./components/edit-item-form";
+import { API_IP } from "./config";
 
 import type {Item} from "./types"
 
@@ -18,7 +18,7 @@ function App() {
   const [ShowAddForm, SetShowAddForm] = useState(false);
 
   const LoadItems = () => {
-    fetch("http://127.0.0.1:8000/items")
+    fetch(API_IP + "/items")
     .then((Response) => Response.json())
     .then((data) => {
       SetItems(data)
@@ -45,7 +45,7 @@ function App() {
 
       <div className="flex justify-center gap-2 mt-2">
           <button onClick={LoadItems}><LuRefreshCcw /></button>
-          <input value={Search} onChange={(event) => SetSearch(event.target.value)} type="text" placeholder="Search our stock" className="h-10 w-100 px-2.5 bg-white border border-gray-300 rounded-[0.4rem] shrink-0 "/>
+          <input value={Search} onChange={(event) => SetSearch(event.target.value)} type="text" placeholder="Search our stock" className="h-10 min-w-10 max-w-100 px-2.5 bg-white border border-gray-300 rounded-[0.4rem] shrink-0 "/>
           <button className="bg-green-200 w-10 flex justify-around items-center rounded-[0.4rem] border border-gray-300 hover:bg-green-400 text-[1.4rem]" onClick={() => SetShowAddForm(true)}><IoAddOutline /></button>
           
       </div>
@@ -55,7 +55,7 @@ function App() {
 
       <div className=" flex flex-wrap justify-center">
       {SearchStock.map((Item) => (
-        <Stockblock key={Item.id} Item={Item} Id={Item.id} Name={Item.name} Quantity={Item.quantity} Price={Item.price} Image_url={"http://127.0.0.1:8000" + Item.image_url} Refresh={LoadItems} />
+        <Stockblock key={Item.id} Item={Item} Id={Item.id} Name={Item.name} Quantity={Item.quantity} Price={Item.price} Image_url={API_IP + Item.image_url} Refresh={LoadItems} />
       ))}
       </div>
 

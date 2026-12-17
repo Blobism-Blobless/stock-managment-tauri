@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type {Item} from "../types"
+import { API_IP } from "../config";
 
 
 export function EditItemForm({ Refresh, Close, Item }: {Refresh: () => void; Close: () => void; Item: Item}) {
@@ -12,7 +13,7 @@ export function EditItemForm({ Refresh, Close, Item }: {Refresh: () => void; Clo
     const [ImageURL, SetImageURL] = useState <File>();
 
     const EditItem = (ImageURL: string) => {
-        fetch("http://127.0.0.1:8000/item/" + Item.id, {
+        fetch(API_IP + "/item/" + Item.id, {
             method: "PUT",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({
@@ -43,14 +44,14 @@ export function EditItemForm({ Refresh, Close, Item }: {Refresh: () => void; Clo
         const formData = new FormData();
         formData.append("file", ImageURL);
 
-        fetch("http://127.0.0.1:8000/upload/", {method: "POST", body: formData})
+        fetch(API_IP + "/upload/", {method: "POST", body: formData})
         .then((response) => response.json())
         .then((data) => EditItem(data.image_url));
     }
 
     return (
         <div className="fixed inset-0 bg-black/50 flex justify-center items-center">
-            <div className=" h-80 w-80 bg-white p-4  rounded-[0.4rem] flex flex-col gap-2 border border-gray-300">
+            <form onSubmit={Save} className=" h-80 w-80 bg-white p-4  rounded-[0.4rem] flex flex-col gap-2 border border-gray-300">
                 <div className="flex justify-between">
                     <h1 className="font-semibold">Edit current item</h1>
                 <button className="self-end" onClick={Close}>Close</button>
@@ -58,12 +59,12 @@ export function EditItemForm({ Refresh, Close, Item }: {Refresh: () => void; Clo
 
                 <div className=" h-52">
                 <div className="flex justify-between">
-                    <input className="h-10 w-33 bg-white border border-gray-300 rounded-[0.4rem] px-1" placeholder="Name" value={Name} onChange={(e) => SetName(e.target.value)}/>
+                    <input required className="h-10 w-33 bg-white border border-gray-300 rounded-[0.4rem] px-1" placeholder="Name" value={Name} onChange={(e) => SetName(e.target.value)}/>
                     
                     
-                        <input className="h-10 w-16 bg-white border border-gray-300 rounded-[0.4rem] px-1" placeholder="Price" value={Price} onChange={(e) => SetPrice(e.target.value)}/>
+                        <input required className="h-10 w-16 bg-white border border-gray-300 rounded-[0.4rem] px-1" placeholder="Price" value={Price} onChange={(e) => SetPrice(e.target.value)}/>
                     
-                    <input className="h-10 w-20 bg-white border border-gray-300 rounded-[0.4rem] px-1" placeholder="Quantity" value={Quantity} onChange={(e) => SetQuantity(e.target.value)}/>
+                    <input required className="h-10 w-20 bg-white border border-gray-300 rounded-[0.4rem] px-1" placeholder="Quantity" value={Quantity} onChange={(e) => SetQuantity(e.target.value)}/>
                     
                 </div>
             
@@ -73,9 +74,9 @@ export function EditItemForm({ Refresh, Close, Item }: {Refresh: () => void; Clo
                  </div>   
                     
                 <div className="flex justify-center">
-                    <button className="bg-green-500 h-7 w-full border px-1 mt-3 border-gray-300 rounded-[0.4rem]" onClick={Save}>Save changes</button>
+                    <button type="submit" className="bg-green-500 h-7 w-full border px-1 mt-3 border-gray-300 rounded-[0.4rem]" >Save changes</button>
                 </div>
-            </div>
+            </form>
         </div>
     )
 

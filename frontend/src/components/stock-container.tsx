@@ -3,7 +3,7 @@ import { useState } from "react";
 import { EditItemForm } from "./edit-item-form";
 import { ViewItem } from "./view-item";
 import type {Item} from "../types"
-
+import { API_IP } from "../config";
 
 export function Stockblock ({Name, Id, Quantity, Price, Image_url, Refresh, Item}: {Name: string; Id: number; Quantity: number; Price: number; Image_url: string; Refresh: () => void; Item: Item}) {
 
@@ -31,7 +31,7 @@ export function Stockblock ({Name, Id, Quantity, Price, Image_url, Refresh, Item
                     View
                 </button>
 
-                <button onClick={() => fetch("http://127.0.0.1:8000/item/" + Id, { method: "DELETE"})
+                <button onClick={() => fetch(API_IP + "/item/" + Id, { method: "DELETE"})
                                         .then(() => Refresh())} 
                                         className="flex justify-around items-center h-8 w-8 my-1 bg-red-500 rounded-[0.3rem] hover:bg-red-700">
                     <FaTrashAlt />
